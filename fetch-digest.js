@@ -21,8 +21,39 @@ import Parser from 'rss-parser';
 import Anthropic from '@anthropic-ai/sdk';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const parser = new Parser({ timeout: 10000 });
+const parser = new Parser({
+  timeout: 10000,
+  headers: {
+    // Some feeds (especially Cloudflare-fronted blogs/newsletters) reject
+    // requests with no User-Agent or an obvious bot/library one. A normal
+    // browser UA clears those without changing anything else about the
+    // request. This doesn't help with outright IP-range blocking of cloud
+    // datacenter traffic (e.g. GitHub Actions runners), which is a
+    // separate, harder-to-fix issue -- but it costs nothing to try first.
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  },
+});
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from env
+
+// Pulls the text out of a Claude API response defensively. The content
+// array can contain non-text blocks (e.g. a leading thinking block) or,
+// if the request was flagged or hit an unusual stop reason, no text block
+// at all -- response.content[0].text is not a safe assumption. Returns
+// null (never throws) so callers can fall back cleanly instead of
+// crashing on "Cannot read properties of undefined".
+function extractResponseText(response, label) {
+  const blocks = response?.content;
+  if (!Array.isArray(blocks) || blocks.length === 0) {
+    console.warn(`  [WARN] ${label}: response had no content blocks (stop_reason: ${response?.stop_reason ?? 'unknown'})`);
+    return null;
+  }
+  const textBlock = blocks.find(b => b?.type === 'text' && typeof b.text === 'string');
+  if (!textBlock) {
+    console.warn(`  [WARN] ${label}: no text block in response (stop_reason: ${response?.stop_reason ?? 'unknown'}, block types: ${blocks.map(b => b?.type).join(', ')})`);
+    return null;
+  }
+  return textBlock.text;
+}
 
 // --- CLI args ---
 const args = process.argv.slice(2);
@@ -115,11 +146,17 @@ ${JSON.stringify(items.map(i => ({ title: i.title, url: i.url, source: i.source,
     const response = await client.messages.create({
       model: meta.model || 'claude-sonnet-5',
       max_tokens: 2000,
+      thinking: { type: 'disabled' },
       messages: [{ role: 'user', content: prompt }],
     });
 
-    let rawText = response.content[0].text;
+    let rawText = extractResponseText(response, categoryId);
     let parsed;
+
+    if (rawText === null) {
+      console.error(`  [FAIL] ${categoryId}: no usable text in response, using excerpt fallback`);
+      return fallback();
+    }
 
     // Attempt 1: strip markdown fences, trailing commas, and parse
     try {
@@ -137,6 +174,7 @@ ${JSON.stringify(items.map(i => ({ title: i.title, url: i.url, source: i.source,
         const fixResponse = await client.messages.create({
           model: meta.model || 'claude-sonnet-5',
           max_tokens: 2000,
+          thinking: { type: 'disabled' },
           messages: [
             { role: 'user', content: prompt },
             { role: 'assistant', content: rawText },
@@ -144,7 +182,11 @@ ${JSON.stringify(items.map(i => ({ title: i.title, url: i.url, source: i.source,
           ],
         });
 
-        const fixedText = fixResponse.content[0].text
+        const fixedRawText = extractResponseText(fixResponse, `${categoryId} (repair)`);
+        if (fixedRawText === null) {
+          throw new Error('no usable text in repair response');
+        }
+        const fixedText = fixedRawText
           .replace(/```json\s*/g, '').replace(/```\s*/g, '')
           .replace(/,\s*([\]}])/g, '$1')
           .trim();
@@ -210,10 +252,14 @@ Return ONLY valid JSON. No markdown, no preamble.`;
     const response = await client.messages.create({
       model: meta.model || 'claude-sonnet-5',
       max_tokens: 800,
+      thinking: { type: 'disabled' },
       messages: [{ role: 'user', content: prompt }],
     });
 
-    let rawText = response.content[0].text;
+    let rawText = extractResponseText(response, 'briefing');
+    if (rawText === null) {
+      throw new Error('no usable text in briefing response');
+    }
     const cleaned = rawText
       .replace(/```json\s*/g, '').replace(/```\s*/g, '')
       .replace(/,\s*([\]}])/g, '$1')
