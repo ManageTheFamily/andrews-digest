@@ -16,7 +16,7 @@ meta:
   # Max articles per category in the output
   max_per_category: 5
   # Claude model to use for summarization
-  model: "claude-sonnet-4-20250514"
+  model: "claude-sonnet-5"
 
 categories:
   - id: education

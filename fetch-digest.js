@@ -113,7 +113,7 @@ ${JSON.stringify(items.map(i => ({ title: i.title, url: i.url, source: i.source,
 
   try {
     const response = await client.messages.create({
-      model: meta.model || 'claude-sonnet-4-20250514',
+      model: meta.model || 'claude-sonnet-5',
       max_tokens: 2000,
       messages: [{ role: 'user', content: prompt }],
     });
@@ -135,7 +135,7 @@ ${JSON.stringify(items.map(i => ({ title: i.title, url: i.url, source: i.source,
       // Attempt 2: ask Claude to fix the JSON
       try {
         const fixResponse = await client.messages.create({
-          model: meta.model || 'claude-sonnet-4-20250514',
+          model: meta.model || 'claude-sonnet-5',
           max_tokens: 2000,
           messages: [
             { role: 'user', content: prompt },
@@ -208,7 +208,7 @@ Return ONLY valid JSON. No markdown, no preamble.`;
 
   try {
     const response = await client.messages.create({
-      model: meta.model || 'claude-sonnet-4-20250514',
+      model: meta.model || 'claude-sonnet-5',
       max_tokens: 800,
       messages: [{ role: 'user', content: prompt }],
     });
