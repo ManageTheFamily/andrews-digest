@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Andrews Family Digest — Thursday, December 3, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       THE ANDREWS DIGEST — Broadsheet newspaper aesthetic
+       Dark ink, cream newsprint, classic editorial typography
+       ========================================================= */
+
+    :root {
+      --ink: #1a1612;
+      --ink-light: #3d3530;
+      --newsprint: #f5f0e8;
+      --newsprint-dark: #ede8dc;
+      --rule: #2a2420;
+      --rule-light: #c8bfaf;
+      --accent: #8b1a1a;
+      --accent-light: #c0392b;
+      --column-gap: 2rem;
+      --max-width: 1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--newsprint);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* --- MASTHEAD --- */
+    .masthead {
+      border-top: 4px solid var(--ink);
+      border-bottom: 4px double var(--ink);
+      padding: 1.5rem 2rem 1rem;
+      text-align: center;
+      background: var(--newsprint);
+      position: relative;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .digest-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .digest-tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      margin-top: 0.4rem;
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-rule {
+      border: none;
+      border-top: 1px solid var(--rule-light);
+      margin: 0.75rem 0 0;
+    }
+
+    /* --- SECTION NAV --- */
+    .section-nav {
+      background: var(--ink);
+      padding: 0.4rem 2rem;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--newsprint);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.15s;
+    }
+
+    .nav-link:last-child { border-right: none; }
+    .nav-link:hover { background: rgba(255,255,255,0.12); color: var(--newsprint); text-decoration: none; }
+
+    /* --- DAILY BRIEFING --- */
+    .daily-briefing {
+      background: var(--ink);
+      color: var(--newsprint);
+      padding: 1.25rem 2rem;
+    }
+
+    .briefing-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .briefing-header {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 0.6rem;
+    }
+
+    .briefing-editors-note {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--newsprint);
+      border-bottom: 1px solid rgba(245,240,232,0.15);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .briefing-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.4rem 2rem;
+    }
+
+    .briefing-bullet {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(245,240,232,0.85);
+      padding: 0.25rem 0;
+    }
+
+    .briefing-bullet-icon {
+      margin-right: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+      .daily-briefing { padding: 1rem; }
+      .briefing-bullets { grid-template-columns: 1fr; }
+    }
+
+    /* --- MAIN CONTENT --- */
+    .digest-body {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* --- FEATURED STORY --- */
+    .featured-story {
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px double var(--rule-light);
+      padding: 2rem 0 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .featured-eyebrow {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .featured-label {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .featured-source {
+      color: var(--ink-light);
+    }
+
+    .featured-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+    .featured-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1rem;
+      margin: 0.75rem 0;
+      line-height: 1.4;
+    }
+
+    .featured-summary {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--ink-light);
+      max-width: 70ch;
+    }
+
+    .featured-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .read-more {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+    }
+
+    .read-more:hover { color: var(--ink); border-color: var(--ink); text-decoration: none; }
+
+    /* --- DIGEST SECTIONS --- */
+    .digest-section {
+      margin-bottom: 2.5rem;
+      break-inside: avoid;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-top: 3px solid var(--section-color, var(--ink));
+      padding: 0.6rem 0 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-icon { font-size: 1rem; }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--section-color, var(--ink));
+      flex: 1;
+    }
+
+    .section-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      border: 1px solid var(--rule-light);
+      padding: 0.15rem 0.4rem;
+    }
+
+    /* --- ARTICLE GRID: 2-3 column newspaper columns --- */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0;
+    }
+
+    .article-card {
+      padding: 1rem 1.25rem 1rem 0;
+      border-right: 1px solid var(--rule-light);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .article-card:last-child { border-right: none; }
+
+    .article-source {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+
+    .article-title a:hover { color: var(--accent); text-decoration: none; }
+
+    .pull-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--accent-light);
+      border-left: 2px solid var(--accent-light);
+      padding-left: 0.6rem;
+      margin: 0.5rem 0;
+      line-height: 1.4;
+    }
+
+    .article-summary {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--ink-light);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .relevance-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.04em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+
+    /* Score color scale */
+    .score-1, .score-2, .score-3 { background: #eee; color: #666; }
+    .score-4, .score-5 { background: #fff3cd; color: #856404; }
+    .score-6, .score-7 { background: #d1e7dd; color: #0a5b39; }
+    .score-8, .score-9, .score-10 { background: #1a6b3a; color: #fff; }
+
+    .pub-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem;
+      color: #999;
+      letter-spacing: 0.04em;
+    }
+
+    /* --- FOOTER --- */
+    .digest-footer {
+      border-top: 3px double var(--ink);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      background: var(--newsprint-dark);
+    }
+
+    /* --- PRINT STYLES --- */
+    @media print {
+      .section-nav { display: none; }
+      .article-card { break-inside: avoid; }
+      body { font-size: 11pt; }
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 600px) {
+      .masthead { padding: 1rem; }
+      .masthead-top { font-size: 0.55rem; gap: 0.5rem; flex-wrap: wrap; }
+      .digest-body { padding: 1rem; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .article-card { border-right: none; }
+    }
+
+    /* HLMS integration hint: when embedded in parent-digest.html,
+       add class="hlms-embed" to <body> to suppress masthead/footer */
+    body.hlms-embed .masthead,
+    body.hlms-embed .digest-footer { display: none; }
+    body.hlms-embed .section-nav { position: sticky; top: 0; z-index: 10; }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Vol. 1</span>
+      <span>Est. 2026 · The Woodlands, TX</span>
+      <span>Thursday, December 3, 2026</span>
+    </div>
+    <h1 class="digest-title">The Andrews Family Digest</h1>
+    <p class="digest-tagline">Curated knowledge for family, learning, and development</p>
+    <hr class="masthead-rule">
+    <p style="font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.05em; text-transform: uppercase; color: #666; margin-top: 0.4rem;">
+      16 articles across 4 sections
+    </p>
+  </header>
+
+  <nav class="section-nav"><a href="#section-baseball" class="nav-link"> Baseball & Player Development</a><a href="#section-tech" class="nav-link"> Technology & Tools</a><a href="#section-politics" class="nav-link"> Politics & Current Events</a><a href="#section-finance" class="nav-link"> Finance & Markets</a></nav>
+
+  
+
+  <main class="digest-body">
+    
+    <section class="featured-story">
+      <div class="featured-eyebrow">
+        <span class="featured-label">Editor's Pick</span>
+        <span class="featured-source">Baseball America</span>
+      </div>
+      <h2 class="featured-title">
+        <a href="https://www.baseballamerica.com/stories/2027-mlb-top-prospects-for-every-team/" target="_blank" rel="noopener">2027 MLB Top Prospects For Every Team</a>
+      </h2>
+      
+      <p class="featured-summary">Baseball America presents 2027 Top 10 Prospects lists for every organization, complete with full scouting reports, tool grades &amp; more. The post 2027 MLB Top Prospects For Every Team appeared first on </p>
+      <div class="featured-footer">
+        <span class="relevance-badge score-5">5/10 relevance</span>
+        <span class="pub-date">Dec 3, 12:46 PM</span>
+        <a href="https://www.baseballamerica.com/stories/2027-mlb-top-prospects-for-every-team/" target="_blank" class="read-more">Read full article →</a>
+      </div>
+    </section>
+  
+    
+      <section class="digest-section" id="section-baseball">
+        <header class="section-header" style="--section-color: #1a6b3a">
+          <span class="section-icon"></span>
+          <h2 class="section-title">Baseball &amp; Player Development</h2>
+          <span class="section-count">4 articles</span>
+        </header>
+        <div class="articles-grid">
+          
+        <article class="article-card" data-score="5">
+          <div class="article-source">Baseball America</div>
+          <h3 class="article-title">
+            <a href="https://www.baseballamerica.com/stories/cleveland-guardians-2027-mlb-prospects-chat/" target="_blank" rel="noopener">Cleveland Guardians 2027 MLB Prospects Chat</a>
+          </h3>
+          
+          <p class="article-summary">We're answering your questions about Guardians prospects and the state of the Cleveland farm system today at 2 p.m. ET. The post Cleveland Guardians 2027 MLB Prospects Chat appeared first on College B</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:45 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Baseball America</div>
+          <h3 class="article-title">
+            <a href="https://www.baseballamerica.com/stories/2027-cleveland-guardians-top-10-mlb-prospects/" target="_blank" rel="noopener">2027 Cleveland Guardians Top 10 MLB Prospects</a>
+          </h3>
+          
+          <p class="article-summary">Presenting Baseball America's 2027 ranking of the top prospects in the Guardians' system, headlined by first baseman Ralphy Velazquez. The post 2027 Cleveland Guardians Top 10 MLB Prospects appeared f</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:45 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Baseball America</div>
+          <h3 class="article-title">
+            <a href="https://www.baseballamerica.com/stories/top-2027-international-mlb-prospects-for-dynasty-fantasy-podcast/" target="_blank" rel="noopener">Top 2027 International MLB Prospects For Dynasty | Fantasy Podcast</a>
+          </h3>
+          
+          <p class="article-summary">On this week's Fantasy Podcast, we welcome Bed Badler to the show to discuss top names in the 2027 international FA class dynasty managers need to know. The post Top 2027 International MLB Prospects F</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:36 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Baseball America</div>
+          <h3 class="article-title">
+            <a href="https://www.baseballamerica.com/stories/mlb-rule-5-draft-postponed-amid-lockout/" target="_blank" rel="noopener">MLB Rule 5 Draft Postponed Amid Lockout</a>
+          </h3>
+          
+          <p class="article-summary">The MLB Rule 5 Draft, originally set to be held on Dec. 9, has been postponed indefinitely because of the MLB owners' lockout of players. The post MLB Rule 5 Draft Postponed Amid Lockout appeared firs</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 2, 3:39 PM</span>
+          </div>
+        </article>
+      
+        </div>
+      </section>
+    
+      <section class="digest-section" id="section-tech">
+        <header class="section-header" style="--section-color: #3a6a8a">
+          <span class="section-icon"></span>
+          <h2 class="section-title">Technology &amp; Tools</h2>
+          <span class="section-count">5 articles</span>
+        </header>
+        <div class="articles-grid">
+          
+        <article class="article-card" data-score="5">
+          <div class="article-source">Hacker News</div>
+          <h3 class="article-title">
+            <a href="https://www.science.org/content/blog-post/stop-it-just-stop-it" target="_blank" rel="noopener">Stop It. Just Stop It</a>
+          </h3>
+          
+          <p class="article-summary">Article URL: https://www.science.org/content/blog-post/stop-it-just-stop-it Comments URL: https://news.ycombinator.com/item?id=50744748 Points: 147 # Comments: 39</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:40 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Hacker News</div>
+          <h3 class="article-title">
+            <a href="https://github.com/hyscaler/HyScribe" target="_blank" rel="noopener">Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust</a>
+          </h3>
+          
+          <p class="article-summary">Article URL: https://github.com/hyscaler/HyScribe Comments URL: https://news.ycombinator.com/item?id=50744619 Points: 18 # Comments: 11</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:28 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Hacker News</div>
+          <h3 class="article-title">
+            <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener">Cloudflare will be fully post-quantum in 2027</a>
+          </h3>
+          
+          <p class="article-summary">Article URL: https://blog.cloudflare.com/project-quantum-leap/ Comments URL: https://news.ycombinator.com/item?id=50744609 Points: 141 # Comments: 92</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:26 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Hacker News</div>
+          <h3 class="article-title">
+            <a href="https://data.yappman.com/shelf-price-index/" target="_blank" rel="noopener">Free weekly UK online supermarket shelf-price index (CC BY 4.0 CSV)</a>
+          </h3>
+          
+          <p class="article-summary">Article URL: https://data.yappman.com/shelf-price-index/ Comments URL: https://news.ycombinator.com/item?id=50743564 Points: 51 # Comments: 39</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 10:23 AM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">Hacker News</div>
+          <h3 class="article-title">
+            <a href="https://ai-killchain.airwars.org" target="_blank" rel="noopener">Anatomy of an AI Kill Chain</a>
+          </h3>
+          
+          <p class="article-summary">Article URL: https://ai-killchain.airwars.org Comments URL: https://news.ycombinator.com/item?id=50742477 Points: 310 # Comments: 218</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 8:18 AM</span>
+          </div>
+        </article>
+      
+        </div>
+      </section>
+    
+      <section class="digest-section" id="section-politics">
+        <header class="section-header" style="--section-color: #2c4a8a">
+          <span class="section-icon"></span>
+          <h2 class="section-title">Politics &amp; Current Events</h2>
+          <span class="section-count">5 articles</span>
+        </header>
+        <div class="articles-grid">
+          
+        <article class="article-card" data-score="5">
+          <div class="article-source">The Bulwark</div>
+          <h3 class="article-title">
+            <a href="https://www.thebulwark.com/p/democrats-should-impeach-trump-only-if-republicans-ask-them-to" target="_blank" rel="noopener">Democrats Should Impeach Trump—Only If Republicans Ask Them To</a>
+          </h3>
+          
+          <p class="article-summary">And Republicans would be smart to make the ask.</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 10:31 AM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">The Bulwark</div>
+          <h3 class="article-title">
+            <a href="https://www.thebulwark.com/p/the-2028-democratic-presidential-primary-is-stuck-on-maybe-harris-aoc-ossoff" target="_blank" rel="noopener">The 2028 Dem Primary Is Stuck on ‘Maybe’</a>
+          </h3>
+          
+          <p class="article-summary">The reason why may surprise you. It’s certainly surprising the party’s operatives.</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 3, 12:01 AM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">The Bulwark</div>
+          <h3 class="article-title">
+            <a href="https://www.thebulwark.com/p/the-epstein-vote-shows-how-much-the" target="_blank" rel="noopener">The Epstein Vote Shows How Much the Political Winds Have Shifted</a>
+          </h3>
+          
+          <p class="article-summary">Sonny Bunch is joined by Joe Perticone to discuss Congress’s latest push for transparency in the Epstein files.</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 2, 11:56 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">The Bulwark</div>
+          <h3 class="article-title">
+            <a href="https://www.thebulwark.com/p/ro-applewhaite-and-tracy-alloway" target="_blank" rel="noopener">Ro Applewhaite and Tracy Alloway: Accountability and AI Dystopia Panic</a>
+          </h3>
+          
+          <p class="article-summary">Todd Blanche is still doing nothing about the Epstein accomplices, but Republicans in Congress are now joining with Democrats to bring justice for victims.</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 2, 8:03 PM</span>
+          </div>
+        </article>
+      
+        <article class="article-card" data-score="5">
+          <div class="article-source">The Bulwark</div>
+          <h3 class="article-title">
+            <a href="https://www.thebulwark.com/p/andrew-weissmann-nukes-todd-blanches" target="_blank" rel="noopener">Andrew Weissmann Nukes Todd Blanche's Handling of the Nvidia Scandal</a>
+          </h3>
+          
+          <p class="article-summary">Sarah Longwell and Andrew Weissmann look at the mounting evidence in the Nvidia scandal, Todd Blanche’s extraordinary willingness to look the other way, and how a future Justice Department could hold </p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 2, 7:20 PM</span>
+          </div>
+        </article>
+      
+        </div>
+      </section>
+    
+      <section class="digest-section" id="section-finance">
+        <header class="section-header" style="--section-color: #1a5c3a">
+          <span class="section-icon"></span>
+          <h2 class="section-title">Finance &amp; Markets</h2>
+          <span class="section-count">1 articles</span>
+        </header>
+        <div class="articles-grid">
+          
+        <article class="article-card" data-score="5">
+          <div class="article-source">Blockware Intelligence</div>
+          <h3 class="article-title">
+            <a href="https://newsletter.blockwareintelligence.com/p/3-traits-that-allowed-warren-buffett" target="_blank" rel="noopener">3 Traits That Allowed Warren Buffett to Outperform the S&amp;P for 60 years.</a>
+          </h3>
+          
+          <p class="article-summary">Rest in peace to one of the greatest to ever do it.</p>
+          <div class="article-meta">
+            <span class="relevance-badge score-5">5/10</span>
+            <span class="pub-date">Dec 2, 3:06 PM</span>
+          </div>
+        </article>
+      
+        </div>
+      </section>
+    
+  </main>
+
+  <footer class="digest-footer">
+    Generated 12/3/2026, 7:28:03 AM CT
+    · Andrews Family Homeschool LMS
+    · For personal use only
+  </footer>
+
+</body>
+</html>
